@@ -1,5 +1,12 @@
 # SQL Agent
 
+[![Go 1.25+](https://img.shields.io/badge/Go-1.25%2B-00ADD8?style=flat&logo=go&logoColor=white)](https://go.dev/)
+[![MySQL 8](https://img.shields.io/badge/MySQL-8-4479A1?style=flat&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![JavaScript Native](https://img.shields.io/badge/JavaScript-Native-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-5FA04E?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![License Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-D22128?style=flat)](./LICENSE)
+
 基于 Go 的自然语言 MySQL 查询应用。用户输入业务问题后，系统从当前用户有权访问的数据源中定位业务来源，检索表结构、业务知识和历史正确案例，生成 SQL，并在权限、语法、成本和业务规则检查通过后执行只读查询。
 
 项目提供浏览器工作区和 HTTP API，包含账号管理、多数据源、受限工具循环、独立模型复核、会话恢复、持久化结果记忆、结果表格与图表、CSV 导出、正确案例反馈和离线评测。
