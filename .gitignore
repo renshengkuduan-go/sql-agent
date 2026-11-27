@@ -1,0 +1,39 @@
+# Private environment and credentials
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+# Local application state, business metadata and generated output
+data/
+bin/
+config/catalog.json
+config/knowledge.json
+config/api_keys.local.json
+config/skills/
+sql-eval-*.json
+*.log
+# Local tools and editor state
+.idea/
+.vscode/
+.agents/
+.codex/
+.aws/
+node_modules/
+/server
+/server.exe
+/setup
+/setup.exe
+/catalog
+/catalog.exe
+/eval
+/eval.exe
+/seedlab
+/seedlab.exe
+/integrations
+/integrations.exe
+github-public*/
+*.zip

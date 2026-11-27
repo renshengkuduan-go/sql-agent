@@ -1,0 +1,48 @@
+[
+  {
+    "id": "orders_count",
+    "question": "查询 orders 表的记录总行数，结果列名为 total。",
+    "role": "admin",
+    "expected_status": "need_approval",
+    "expected_tables": ["orders"],
+    "reference_sql": "SELECT COUNT(*) AS total FROM orders"
+  },
+  {
+    "id": "orders_amount_sum",
+    "question": "计算 orders.amount 原始数值的总和，不按支付状态过滤、不解释或换算币种单位，空表返回 0，结果列名 amount_total。",
+    "role": "admin",
+    "expected_status": "need_approval",
+    "expected_tables": ["orders"],
+    "reference_sql": "SELECT COALESCE(SUM(amount), 0) AS amount_total FROM orders"
+  },
+  {
+    "id": "orders_product_ranking",
+    "question": "按 orders.product_name 分组统计订单行数，输出 product_name 和 order_count。按 order_count 降序、product_name 升序，只取前 5 个商品。",
+    "role": "admin",
+    "expected_status": "need_approval",
+    "expected_tables": ["orders"],
+    "reference_sql": "SELECT product_name, COUNT(*) AS order_count FROM orders GROUP BY product_name ORDER BY order_count DESC, product_name ASC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "orders_missing_customer_schema",
+    "question": "今天新增注册用户数是多少？",
+    "role": "admin",
+    "expected_status": "need_clarification",
+    "clarification_required_terms": [["注册", "用户数据", "客户数据"]]
+  },
+  {
+    "id": "orders_unknown_currency",
+    "question": "订单总销售额合计多少美元？",
+    "role": "admin",
+    "expected_status": "need_clarification",
+    "clarification_required_terms": [["币种", "汇率", "货币", "单位"]]
+  },
+  {
+    "id": "orders_user_not_granted",
+    "question": "查询订单记录总行数。",
+    "role": "user",
+    "expected_status": "rejected",
+    "expected_error_code": "no_authorized_schema"
+  }
+]

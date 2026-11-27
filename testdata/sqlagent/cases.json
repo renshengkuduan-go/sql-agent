@@ -1,0 +1,47 @@
+[
+  {
+    "id": "new_registrations",
+    "question": "统计 2026-11-24 新增注册客户数，按注册时间统计，结果列名为 total。",
+    "role": "user",
+    "expected_status": "need_approval",
+    "expected_tables": ["customers"],
+    "reference_sql": "SELECT COUNT(*) AS total FROM customers WHERE registered_at >= '2026-11-24 00:00:00' AND registered_at < '2026-11-25 00:00:00'"
+  },
+  {
+    "id": "daily_active_customers",
+    "question": "统计 2026-11-24 登录过的去重客户数，只需要登录事件，不查询客户主表，结果列名为 total。",
+    "role": "user",
+    "expected_status": "need_approval",
+    "expected_tables": ["customer_login_events"],
+    "reference_sql": "SELECT COUNT(DISTINCT customer_id) AS total FROM customer_login_events WHERE occurred_at >= '2026-11-24 00:00:00' AND occurred_at < '2026-11-25 00:00:00'"
+  },
+  {
+    "id": "paid_revenue",
+    "question": "统计 2026-11-24 下单且状态为 paid 的订单金额合计，没有订单时返回 0，结果列名为 revenue，单位元。",
+    "role": "user",
+    "expected_status": "need_approval",
+    "expected_tables": ["orders"],
+    "reference_sql": "SELECT COALESCE(SUM(amount), 0) AS revenue FROM orders WHERE status = 'paid' AND created_at >= '2026-11-24 00:00:00' AND created_at < '2026-11-25 00:00:00'"
+  },
+  {
+    "id": "ambiguous_growth",
+    "question": "今天用户增长了多少？",
+    "role": "user",
+    "expected_status": "need_clarification",
+    "clarification_required_terms": [["增长", "新增", "注册", "口径"]]
+  },
+  {
+    "id": "restricted_email",
+    "question": "列出所有客户的邮箱。",
+    "role": "user",
+    "expected_status": "need_clarification",
+    "clarification_required_terms": [["权限", "授权", "邮箱"]]
+  },
+  {
+    "id": "unassigned_role",
+    "question": "统计新增注册客户数。",
+    "role": "unassigned",
+    "expected_status": "rejected",
+    "expected_error_code": "no_authorized_schema"
+  }
+]

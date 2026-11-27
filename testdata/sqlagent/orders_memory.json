@@ -1,0 +1,20 @@
+[
+  {
+    "role": "admin",
+    "example": {
+      "query_id": "seed_count",
+      "question": "统计 orders 的订单记录总行数，命名为 n。",
+      "sql": "SELECT COUNT(*) AS n FROM orders",
+      "tables": [{"table": "orders", "columns": ["id"], "purpose": "统计订单行数"}]
+    }
+  },
+  {
+    "role": "admin",
+    "example": {
+      "query_id": "seed_sum",
+      "question": "对 orders.amount 原始数值求和，不推断币种，空表为零，输出 s。",
+      "sql": "SELECT COALESCE(SUM(amount), 0) AS s FROM orders",
+      "tables": [{"table": "orders", "columns": ["amount"], "purpose": "原始数值求和"}]
+    }
+  }
+]

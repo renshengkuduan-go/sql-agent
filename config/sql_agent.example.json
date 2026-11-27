@@ -1,0 +1,47 @@
+{
+  "version": "demo-commerce-v1",
+  "rules": [
+    "这是演示电商目录，不能直接用于真实业务库。",
+    "新增注册客户按 customers.registered_at 统计；活跃客户按 customer_login_events.occurred_at 范围内不同 customer_id 统计。仅问用户增长时必须确认口径。",
+    "成交额仅统计 orders.status = 'paid' 的订单，金额单位为元；订单日期按 orders.created_at。",
+    "orders.customer_id 和 customer_login_events.customer_id 均关联 customers.id；不得自行猜测其他关联关系。",
+    "自然日按应用传入的 timezone 解释；时间范围采用大于等于起点、小于终点。"
+  ],
+  "tables": [
+    {
+      "name": "customers",
+      "description": "客户主表，一行表示一个注册客户，用于统计新增注册，不代表活跃客户。",
+      "aliases": ["客户", "注册用户", "新增注册"],
+      "allowed_roles": ["user", "admin"],
+      "columns": [
+        {"name": "id", "type": "bigint", "description": "客户唯一编号"},
+        {"name": "registered_at", "type": "datetime", "description": "注册时间，与应用业务时区一致"},
+        {"name": "email", "type": "varchar(254)", "description": "客户邮箱，仅管理员可查询", "allowed_roles": ["admin"]}
+      ]
+    },
+    {
+      "name": "customer_login_events",
+      "description": "客户登录事件明细，同一客户每天可能有多条，用于统计登录活跃，不能按事件行数当作活跃客户数。",
+      "aliases": ["登录日志", "登录活跃", "日活"],
+      "allowed_roles": ["user", "admin"],
+      "columns": [
+        {"name": "id", "type": "bigint"},
+        {"name": "customer_id", "type": "bigint", "description": "关联 customers.id"},
+        {"name": "occurred_at", "type": "datetime", "description": "登录发生时间"}
+      ]
+    },
+    {
+      "name": "orders",
+      "description": "客户订单，一行一个订单。仅 status=paid 计入成交额。",
+      "aliases": ["订单", "成交额", "支付金额"],
+      "allowed_roles": ["user", "admin"],
+      "columns": [
+        {"name": "id", "type": "bigint"},
+        {"name": "customer_id", "type": "bigint", "description": "关联 customers.id"},
+        {"name": "status", "type": "varchar(20)", "description": "paid 已支付；pending 待支付；cancelled 已取消"},
+        {"name": "amount", "type": "decimal(12,2)", "description": "订单金额，单位元"},
+        {"name": "created_at", "type": "datetime", "description": "下单时间"}
+      ]
+    }
+  ]
+}

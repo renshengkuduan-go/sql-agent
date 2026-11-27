@@ -1,0 +1,27 @@
+.composer-context{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 9px;font-size:13px;color:var(--secondary)}
+.composer-context>span{min-width:0;overflow-wrap:anywhere}
+.composer-context button{flex-shrink:0}
+.query-examples{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.query-examples button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.answer-body{padding:20px 22px;border:1px solid var(--border);border-radius:12px;background:#fff;line-height:1.8;color:var(--text)}
+.answer-text{font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:14px}
+.answer-body>.secondary{margin-top:12px}
+.discovery-result{white-space:normal}
+.discovery-result h3{font-size:18px;color:var(--text);margin-bottom:10px}
+.discovery-summary{font-size:15px;line-height:1.8;margin-bottom:18px}
+.discovery-source{margin-top:16px;padding:19px;border:1px solid var(--border);border-radius:11px;background:#fff;min-width:0;overflow-wrap:anywhere}
+.discovery-source-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.discovery-source-heading strong{font-size:16px;color:var(--text)}
+.discovery-database{display:block;margin:7px 0;color:var(--secondary);font-size:13px}
+.discovery-tables{list-style:none;margin:12px 0 0;padding:0}
+.discovery-tables>li{border-top:1px solid var(--border);padding:12px 0}
+.discovery-table-title{display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.discovery-table-title code{font-size:14px;color:var(--accent-dark);font-weight:600}
+.discovery-table-title span,.discovery-reason,.discovery-fields{font-size:13px;color:var(--muted)}
+.discovery-tables p{font-size:14px;line-height:1.75;margin:4px 0;color:var(--secondary)}
+.discovery-reason{display:block;margin-top:3px}
+.discovery-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.discovery-reference{padding:10px 13px;border-radius:8px;background:var(--soft);font-size:14px;color:var(--secondary)}
+.query-diagnostics{font-size:13px;margin:12px 0;color:var(--muted)}
+.query-diagnostics summary{cursor:pointer}.query-diagnostics code{display:block;padding:8px 0}
+@media(max-width:700px){.discovery-source{padding:15px}.discovery-actions{gap:8px}.discovery-actions button{flex:1;padding:10px}.composer-context{gap:7px}.query-examples button{width:100%}.answer-body{padding:16px}.answer-text{font-size:16px}}

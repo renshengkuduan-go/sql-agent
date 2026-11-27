@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "entries": [
+    {
+      "id": "order_amount_definition",
+      "title": "订单金额口径（请按实际业务修改后授权）",
+      "content": "请在此填写经过业务确认的金额字段、状态过滤、退款处理和时间口径。",
+      "tables": ["orders"],
+      "allowed_roles": []
+    }
+  ]
+}

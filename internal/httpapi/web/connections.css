@@ -1,0 +1,9 @@
+.connection-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.connection-card{padding:22px;background:#fff;border:1px solid var(--border);border-radius:10px;overflow-wrap:anywhere}
+.connection-card>strong{display:inline-block;margin-right:10px;font-size:16px}
+.connection-card>p{margin:12px 0;font-size:14px;color:var(--secondary);line-height:1.75}
+.connection-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.connection-actions button{font-size:14px}
+.source-select{width:auto;max-width:210px;border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:pointer}
+.connection-help{font-size:14px;line-height:1.8;margin-top:18px}
+@media(max-width:700px){.source-select{max-width:95px}.connection-card{padding:18px}}

@@ -1,0 +1,25 @@
+# Sensitive configuration and local data
+.git
+.env
+.env.*
+*.env
+data
+bin
+.idea
+.vscode
+.agents
+.codex
+.aws
+node_modules
+config/catalog.json
+config/knowledge.json
+config/api_keys.local.json
+config/skills
+sql-eval-*.json
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+github-public*
+*.zip

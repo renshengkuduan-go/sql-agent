@@ -1,0 +1,15 @@
+{
+  "version": "orders-eval-v1",
+  "rules": ["测试目录仅包含 orders 表。amount 是未注明单位的原始数值。"],
+  "tables": [
+    {
+      "name": "orders", "description": "订单测试表", "allowed_roles": ["admin"],
+      "columns": [
+        {"name": "id", "type": "bigint"},
+        {"name": "product_name", "type": "varchar(100)"},
+        {"name": "amount", "type": "decimal(10,2)"},
+        {"name": "created_at", "type": "datetime"}
+      ]
+    }
+  ]
+}
